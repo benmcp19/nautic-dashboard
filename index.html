@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Rogo x Nautic Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg-primary:rgba(253,253,252,1);
+  --bg-secondary:rgba(250,250,249,1);
+  --bg-tertiary:rgba(245,245,244,1);
+  --bg-quaternary:rgba(238,237,236,1);
+  --surface:rgba(255,255,255,1);
+  --elevated:rgba(28,25,23,0.05);
+  --text-primary:rgba(28,25,23,1);
+  --text-secondary:rgba(68,64,60,1);
+  --text-tertiary:rgba(120,113,108,1);
+  --text-quaternary:rgba(168,162,158,1);
+  --border-primary:rgba(12,10,9,0.10);
+  --border-primary-solid:rgba(231,229,228,1);
+  --border-secondary-solid:rgba(214,211,209,1);
+  --brand-primary:rgba(19,91,68,1);
+  --brand-primary-hover:rgba(29,117,89,1);
+  --brand-secondary:rgba(13,143,101,0.20);
+  --brand-secondary-solid:rgba(207,233,224,1);
+  --brand-foreground:rgba(245,245,244,1);
+  --surface-inverted:rgba(41,37,36,1);
+  --text-primary-inverted:rgba(250,250,249,1);
+  --text-secondary-inverted:rgba(214,211,209,1);
+  --chart-1:rgb(27,140,108);
+  --chart-2:rgb(83,167,210);
+  --chart-3:rgb(253,161,100);
+  --chart-4:rgb(60,102,126);
+  --chart-5:rgb(158,120,143);
+  --shadow-xs:0 0 4px 0 rgba(0,0,0,0.04);
+  --shadow-sm:0 1px 1px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.03);
+  --shadow-md:0 2px 6px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  --shadow-lg:0 4px 12px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.04);
+  --radius-sm:6px; --radius-md:8px; --radius-lg:12px; --radius-xl:16px; --radius-full:9999px;
+  --font-body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --font-display:"Martina Plantijn","Inter",ui-serif,Georgia,serif;
+  --font-mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* Type */
+.type-title-1{font-family:var(--font-display);font-size:2.5rem;line-height:2.875rem;font-weight:500;letter-spacing:-0.02em}
+.type-title-2{font-family:var(--font-display);font-size:1.875rem;line-height:2.25rem;font-weight:500;letter-spacing:-0.01em}
+.type-title-3{font-family:var(--font-display);font-size:1.5rem;line-height:1.875rem;font-weight:500;letter-spacing:-0.01em}
+.type-title-4{font-family:var(--font-display);font-size:1.25rem;line-height:1.625rem;font-weight:500}
+.type-title-5{font-family:var(--font-body);font-size:1.0625rem;line-height:1.375rem;font-weight:600;letter-spacing:-0.005em}
+.type-body{font-size:1rem;line-height:1.55rem;font-weight:400;color:var(--text-secondary)}
+.type-body-strong{font-size:1rem;line-height:1.55rem;font-weight:500}
+.type-small{font-size:.875rem;line-height:1.3rem;font-weight:400;color:var(--text-secondary)}
+.type-small-strong{font-size:.875rem;line-height:1.3rem;font-weight:500}
+.type-tiny{font-size:.75rem;line-height:1rem;font-weight:400;color:var(--text-tertiary)}
+.type-tiny-strong{font-size:.75rem;line-height:1rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary)}
+
+/* Layout */
+.shell{max-width:1240px;margin:0 auto;padding:24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brandmark{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,var(--brand-primary),#0d6b50);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:18px;font-weight:600;
+  box-shadow:var(--shadow-sm);
+}
+.brand .x{color:var(--text-quaternary);font-family:var(--font-display);font-size:18px}
+.brand .nautic{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;
+  background:#0e1a30;color:#e9e6df;font-family:var(--font-display);font-size:14px;letter-spacing:.04em;
+}
+.brand .nautic::before{content:"";width:8px;height:8px;border-radius:999px;background:#c9a96a;box-shadow:0 0 0 2px #0e1a30 inset}
+
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border-primary-solid);border-radius:12px;padding:4px;box-shadow:var(--shadow-sm);flex-wrap:wrap}
+.tab{
+  appearance:none;border:none;background:transparent;cursor:pointer;
+  padding:8px 14px;border-radius:8px;color:var(--text-tertiary);
+  font-family:var(--font-body);font-size:.875rem;font-weight:500;
+  display:inline-flex;align-items:center;gap:8px;transition:all .15s ease;
+}
+.tab:hover{color:var(--text-primary);background:var(--bg-tertiary)}
+.tab.active{background:var(--brand-primary);color:var(--brand-foreground);box-shadow:var(--shadow-sm)}
+.tab .num{font-family:var(--font-mono);font-size:.7rem;opacity:.7}
+.tab.active .num{opacity:.85}
+
+.panel{display:none;animation:fade .25s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border-primary-solid);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-xs)}
+.card-flat{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:20px}
+.card-dark{background:var(--surface-inverted);color:var(--text-primary-inverted);border-radius:var(--radius-lg);padding:20px}
+
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.grid-3,.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;height:24px;padding:0 8px;border-radius:999px}
+.badge-brand{background:var(--brand-secondary-solid);color:var(--brand-primary)}
+.badge-muted{background:var(--bg-tertiary);color:var(--text-secondary)}
+.badge-outline{background:var(--surface);border:1px solid var(--border-primary-solid);color:var(--text-secondary)}
+.badge-dot{width:6px;height:6px;border-radius:999px;background:var(--brand-primary)}
+
+/* Cover hero */
+.hero{
+  position:relative;overflow:hidden;border-radius:20px;color:#f5f3ee;
+  background:
+    radial-gradient(1100px 500px at 110% -10%, rgba(27,140,108,.45), transparent 60%),
+    radial-gradient(900px 600px at -10% 120%, rgba(83,167,210,.25), transparent 60%),
+    linear-gradient(135deg,#0e1a30 0%,#0a1426 60%,#091020 100%);
+  padding:32px 36px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:var(--shadow-lg);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:32px 32px;opacity:.5;pointer-events:none;
+}
+.hero-inner{position:relative;display:block;max-width:760px}
+.hero h1{font-family:var(--font-display);font-size:2.5rem;line-height:1.08;margin:0 0 10px;font-weight:500;letter-spacing:-0.02em}
+.hero .lede{font-size:1.0625rem;line-height:1.55;color:#cdd3df;max-width:54ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:.8rem;color:#dfe4ee;background:rgba(255,255,255,.04)}
+.hero .pill .dot{width:6px;height:6px;border-radius:999px;background:var(--chart-1);box-shadow:0 0 8px var(--chart-1)}
+.hero .signature{margin-top:16px;font-family:var(--font-display);font-size:1.375rem;line-height:1.2;letter-spacing:-0.01em}
+.hero .signature em{font-style:italic;color:#f3d39a}
+
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hstat{
+  border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  backdrop-filter:blur(2px);
+}
+.hstat .k{font-family:var(--font-display);font-size:1.625rem;color:#fff;letter-spacing:-0.01em}
+.hstat .l{font-size:.78rem;color:#bfc6d3;margin-top:2px;letter-spacing:.04em;text-transform:uppercase}
+
+/* Series D card */
+.seriesd{
+  border:1px solid var(--border-primary-solid);
+  border-radius:14px;padding:18px 20px;background:
+    linear-gradient(180deg,#fff,#fbfbfa);
+  display:flex;align-items:flex-start;gap:14px;
+}
+.seriesd .tag{
+  flex-shrink:0;width:48px;height:48px;border-radius:12px;
+  background:var(--brand-secondary-solid);color:var(--brand-primary);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:18px;font-weight:600;
+}
+
+/* Section heading */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:24px 4px 12px}
+.sec-head h2{margin:0}
+.sec-head .sub{color:var(--text-tertiary);font-size:.875rem;max-width:60ch}
+
+/* Use case card */
+.uc{
+  position:relative;background:var(--surface);border:1px solid var(--border-primary-solid);
+  border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
+.uc:hover{box-shadow:var(--shadow-md);border-color:var(--border-secondary-solid);transform:translateY(-1px)}
+.uc-top{display:flex;align-items:center;gap:10px}
+.uc-num{font-family:var(--font-mono);font-size:.72rem;color:var(--text-quaternary);letter-spacing:.08em}
+.uc-icon{
+  width:34px;height:34px;border-radius:10px;background:var(--bg-tertiary);
+  display:flex;align-items:center;justify-content:center;color:var(--brand-primary);
+  border:1px solid var(--border-primary-solid);
+}
+.uc h3{margin:0;font-family:var(--font-display);font-size:1.18rem;line-height:1.3;font-weight:500;letter-spacing:-0.005em}
+.uc .body{color:var(--text-secondary);font-size:.92rem;line-height:1.5}
+
+.uc-divider{height:1px;background:var(--border-primary-solid);margin:2px 0}
+
+.steplist{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:10px;align-items:flex-start}
+.step .num{
+  flex-shrink:0;width:20px;height:20px;border-radius:999px;background:var(--brand-secondary-solid);
+  color:var(--brand-primary);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  font-family:var(--font-mono);
+}
+.step .txt{font-size:.875rem;line-height:1.4;color:var(--text-secondary)}
+.step .txt b{color:var(--text-primary);font-weight:600}
+
+/* Inputs row */
+.inputs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.input-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  background:var(--bg-tertiary);border:1px solid var(--border-primary-solid);
+  font-size:.74rem;color:var(--text-secondary);font-weight:500
+}
+.input-chip svg{width:13px;height:13px;color:var(--text-tertiary)}
+.input-chip.brand{background:var(--brand-secondary-solid);border-color:transparent;color:var(--brand-primary)}
+.input-chip.brand svg{color:var(--brand-primary)}
+
+/* Outcome footer */
+.outcome{
+  margin-top:8px;padding:10px 12px;border-radius:10px;
+  background:var(--bg-secondary);border:1px dashed var(--border-secondary-solid);
+  display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--text-secondary);
+}
+.outcome .arrow{color:var(--brand-primary);font-weight:700}
+.outcome .save{font-family:var(--font-mono);color:var(--brand-primary);font-weight:600;font-size:.78rem}
+
+/* Pillars (cover) */
+.pillar{padding:18px;border-radius:12px;background:var(--surface);border:1px solid var(--border-primary-solid)}
+.pillar .ico{width:32px;height:32px;border-radius:8px;background:var(--brand-secondary-solid);color:var(--brand-primary);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.pillar h4{margin:0 0 4px;font-family:var(--font-display);font-size:1.05rem;font-weight:500}
+.pillar p{margin:0;color:var(--text-secondary);font-size:.875rem;line-height:1.45}
+
+/* Empower */
+.empower{
+  position:relative;border-radius:14px;padding:24px;
+  background:linear-gradient(180deg,#fff,#f9f8f4);
+  border:1px solid var(--border-primary-solid);
+}
+.empower-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+@media (max-width:760px){.empower-grid{grid-template-columns:1fr}}
+.empower h3{margin:0 0 6px;font-family:var(--font-display);font-size:1.5rem;font-weight:500}
+.empower .col{padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--border-primary-solid)}
+.empower .col h5{margin:0 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary)}
+.empower ul{margin:0;padding:0;list-style:none}
+.empower li{padding:6px 0;font-size:.92rem;color:var(--text-secondary);display:flex;gap:8px;align-items:flex-start}
+.empower li.bad::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--text-quaternary);margin-top:9px;flex-shrink:0}
+.empower li.good::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--brand-primary);margin-top:9px;flex-shrink:0}
+
+/* Workflow diagram (cover) */
+.flow{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center;margin-top:14px;
+}
+@media (max-width:840px){.flow{grid-template-columns:repeat(2,1fr)}}
+.flow .node{
+  background:var(--surface);border:1px solid var(--border-primary-solid);border-radius:12px;padding:12px;
+  text-align:center;
+}
+.flow .node .lab{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary)}
+.flow .node .val{font-family:var(--font-display);font-size:1rem;color:var(--text-primary);margin-top:4px}
+.flow .arrow{display:flex;justify-content:center;color:var(--text-quaternary);font-size:18px}
+
+/* PE map */
+.pemap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:980px){.pemap{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.pemap{grid-template-columns:1fr}}
+.pemap .col{background:var(--surface);border:1px solid var(--border-primary-solid);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pemap .col h4{margin:0;font-family:var(--font-display);font-size:1.1rem;font-weight:500}
+.pemap .col .sub{font-size:.78rem;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.05em}
+.pemap .item{padding:10px;border-radius:8px;background:var(--bg-secondary);border:1px solid var(--border-primary-solid);font-size:.875rem;color:var(--text-secondary);line-height:1.4}
+.pemap .item b{color:var(--text-primary);font-weight:600;display:block;margin-bottom:2px;font-size:.92rem}
+
+/* Footer */
+.footer{margin-top:32px;padding:20px;border-top:1px solid var(--border-primary-solid);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--text-tertiary);font-size:.78rem}
+
+/* Inline icons (svg sized) */
+.icon{width:16px;height:16px;flex-shrink:0}
+.icon-lg{width:20px;height:20px}
+
+/* tabbed nav scrollable on small */
+.tabs-wrap{overflow-x:auto}
+
+/* small util */
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spacer{height:8px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brandmark">R</div>
+      <div class="type-title-5">Rogo</div>
+      <div class="x">×</div>
+      <div class="nautic">Nautic Partners</div>
+    </div>
+    <div class="row">
+      <span class="badge badge-outline"><span class="badge-dot"></span>Prepared for Allan, Gaurav &amp; John</span>
+      <span class="badge badge-muted">April 29, 2026</span>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="cover"><span class="num">00</span>Overview</button>
+      <button class="tab" data-tab="ir"><span class="num">01</span>Investor Relations</button>
+      <button class="tab" data-tab="finance"><span class="num">02</span>Finance &amp; Accounting</button>
+      <button class="tab" data-tab="tax"><span class="num">03</span>Tax &amp; Compliance</button>
+      <button class="tab" data-tab="deal"><span class="num">04</span>Deal Team</button>
+      <button class="tab" data-tab="pe"><span class="num">05</span>PE Industry Map</button>
+      <button class="tab" data-tab="security"><span class="num">06</span>Security</button>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="spacer"></div>
+
+  <!-- ================= COVER ================= -->
+  <section class="panel active" id="cover">
+
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="row" style="margin-bottom:14px">
+            <span class="pill"><span class="dot"></span>The AI analyst for private markets</span>
+            <span class="pill" style="border-color:rgba(243,211,154,.4);color:#f3d39a">Series D • Announced today</span>
+          </div>
+          <h1>An always-on analyst<br/>for the Nautic team.</h1>
+          <p class="lede">Rogo is an autonomous AI analyst built for private markets — connected to your data, trained on your workflows, and held to a banker's standard of citation. We surface the data so your team can focus on the <em>why</em>.</p>
+          <div class="signature">Empower. <em>Don't replace.</em></div>
+          <div class="meta">
+            <span class="pill"><span class="dot" style="background:var(--chart-2)"></span>Founded 2022 • NYC</span>
+            <span class="pill"><span class="dot" style="background:var(--chart-3)"></span>Built for IR, Finance, Tax &amp; Deal teams</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="spacer"></div>
+
+    <!-- Pillars -->
+    <div class="grid grid-4">
+      <div class="pillar">
+        <div class="ico"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M12 3v18"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h4>Connected to your data</h4>
+        <p>SharePoint, OneDrive, Outlook, your CRM, and any document you can drag-and-drop — Rogo reads from the systems you already use, with your existing permissions intact.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/><path d="M9 4v16"/></svg></div>
+        <h4>Third-party data, native</h4>
+        <p>CapIQ, PitchBook, Crunchbase out of the box. Optional add-ons: Preqin, FactSet transactions, LSEG. No extra subscriptions to wire up.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h4>Model agnostic</h4>
+        <p>Routes each step of a query to the best model — Claude for slides, Gemini for visual review, GPT for data work. No single-model risk.</p>
+      </div>
+      <div class="pillar">
+        <div class="ico"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h4>Workflows, not chatbots</h4>
+        <p>We come on-site, learn how Nautic actually works, and codify your processes as reusable Skills. Outputs come back in your formats, every time.</p>
+      </div>
+    </div>
+
+    <!-- Empower -->
+    <div class="spacer"></div>
+    <div class="spacer"></div>
+    <div class="empower">
+      <span class="badge badge-outline"><span class="badge-dot"></span>Our philosophy</span>
+      <h3 style="margin-top:10px">Empower the team. Don't replace it.</h3>
+      <p class="type-body" style="max-width:78ch">Allan was clear: pattern recognition is how associates become MDs. We share that view. Rogo handles the menial — surfacing data, reformatting, populating templates, drafting first passes — so junior bankers can spend their time on critical thinking, not aligning PowerPoint boxes.</p>
+      <div class="empower-grid">
+        <div class="col">
+          <h5>What Rogo handles</h5>
+          <ul>
+            <li class="bad">Aligning PowerPoint boxes &amp; reformatting to brand</li>
+            <li class="bad">Pulling the same data points across 12 CIMs</li>
+            <li class="bad">Drafting answers to repeated LP questions</li>
+            <li class="bad">Reconciling GL entries &amp; routine journal posts</li>
+            <li class="bad">Populating tax forms (1042, K-1 inputs) from source data</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h5>What your team still owns</h5>
+          <ul>
+            <li class="good">Pattern recognition &amp; investment judgment</li>
+            <li class="good">Risk weighting and the <em>why</em> behind a deal</li>
+            <li class="good">Relationship building with LPs &amp; management teams</li>
+            <li class="good">Waterfalls, LPA interpretation, valuation policy</li>
+            <li class="good">Reviewing and approving every Rogo output</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- How a query flows -->
+    <div class="sec-head">
+      <div>
+        <div class="type-tiny-strong">How it works</div>
+        <h2 class="type-title-3">A Rogo query, end-to-end</h2>
+      </div>
+      <div class="sub">Every output is auditable — click any number, name, or claim to see the source. Hallucinations get caught at the citation, not the conclusion.</div>
+    </div>
+    <div class="card">
+      <div class="flow">
+        <div class="node"><div class="lab">Trigger</div><div class="val">Email · Chat · Excel · Teams</div></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="lab">Connect</div><div class="val">Your data + 3rd-party</div></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="lab">Reason</div><div class="val">Felix runs your skill</div></div>
+      </div>
+      <div class="flow" style="margin-top:8px">
+        <div class="node"><div class="lab">Output</div><div class="val">Branded deliverable</div></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="lab">Cite</div><div class="val">Footnote on every claim</div></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="lab">Review</div><div class="val">Human in the loop</div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= IR ================= -->
+  <section class="panel" id="ir">
+    <div class="sec-head">
+      <div>
+        <div class="type-tiny-strong">Tab 01 · Investor Relations &amp; Capital Formation</div>
+        <h2 class="type-title-2">For Allan &amp; Gaurav's team</h2>
+        <p class="type-body" style="max-width:72ch;margin-top:6px">Reporting, LP requests, and ongoing investor coverage. Rogo triages the rote work so Avine and the broader IR team can stay focused on relationships and strategic communication.</p>
+      </div>
+      <span class="badge badge-brand">5 use cases</span>
+    </div>
+
+    <div class="grid grid-2">
+
+      <!-- UC IR-1 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 8h16"/><path d="M8 12h8"/><path d="M8 16h6"/></svg></div>
+          <div>
+            <div class="uc-num">IR-01</div>
+            <h3>LP question triage &amp; auto-draft</h3>
+          </div>
+        </div>
+        <div class="body">An LP emails with five questions about Fund XI. Forward the email to Rogo and a draft reply is in your inbox before you sit down — pre-cited to prior responses, the latest quarterly, and the Fund XI LPA.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Forward the LP's email to <b>felix@yourdomain</b> or @-mention Rogo from Outlook.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo cross-references your <b>FAQ database, prior IR responses, and PPM language</b>.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">A draft reply lands in your drafts folder with rationale and a citation behind every claim.</div></div>
+          <div class="step"><div class="num">4</div><div class="txt">You review, tweak tone, and send. Rogo logs the answer to grow the FAQ.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>Forward email</span>
+          <span class="input-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>Outlook plugin</span>
+          <span class="input-chip">Prior IR responses</span>
+          <span class="input-chip">PPM / LPA</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Triage easy questions automatically; human attention reserved for complex ones. <span class="save">~75% time saved</span></div>
+      </div>
+
+      <!-- UC IR-2 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M3 14h7v7H3z"/><path d="M14 14h7v7h-7z"/></svg></div>
+          <div>
+            <div class="uc-num">IR-02</div>
+            <h3>Quarterly reporting &amp; LP-specific DDQs</h3>
+          </div>
+        </div>
+        <div class="body">Custom DDQs from Calpers, GIC, MetLife — each with their own template. Drop the blank DDQ into Rogo along with your supporting workbooks, and it populates from prior quarterlies, ESG records, and any source files you provide.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Drag the LP's blank DDQ template into Rogo (Excel, Word, or PDF).</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo reads <b>SharePoint</b> and any drag-and-dropped files — valuation policy, portfolio summaries, and prior LP filings.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Returns the populated template in the LP's exact format with footnoted sources.</div></div>
+          <div class="step"><div class="num">4</div><div class="txt">Avine reviews any flagged "uncertain" cells; everything else is ready to ship.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>Drag &amp; drop template</span>
+          <span class="input-chip">SharePoint</span>
+          <span class="input-chip">Prior quarterlies</span>
+          <span class="input-chip">Supporting workbooks</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> One DDQ populates in minutes vs. a full day per request. <span class="save">8 hrs → 30 min</span></div>
+      </div>
+
+      <!-- UC IR-3 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+          <div>
+            <div class="uc-num">IR-03</div>
+            <h3>Custom analytics on portfolio data</h3>
+          </div>
+        </div>
+        <div class="body">Drop your portfolio reporting workbooks or point Rogo at the SharePoint folder. Ask in plain English for cross-fund attribution, hold-period IRR by sector, or a custom investor look-through — Rogo returns a chart, table, and Excel back, tied to the source file.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Drop reporting workbooks into Rogo or connect the SharePoint folder where they live.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Ask in plain English: <b>"NRR by portfolio company, Fund X vs Fund XI, last 4 quarters."</b></div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Rogo returns a chart, table, and Excel — saves as a reusable Skill for next quarter.</div></div>
+          <div class="step"><div class="num">4</div><div class="txt">Re-run it next quarter on refreshed files; output stays consistent.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>Drag &amp; drop</span>
+          <span class="input-chip">SharePoint</span>
+          <span class="input-chip">Excel output</span>
+          <span class="input-chip">Reusable Skill</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Removes the bottleneck of "we have the data, but can't slice it." <span class="save">No new BI tool</span></div>
+      </div>
+
+      <!-- UC IR-4 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><circle cx="17" cy="7" r="3"/></svg></div>
+          <div>
+            <div class="uc-num">IR-04</div>
+            <h3>LP relationship &amp; prospect tracking</h3>
+          </div>
+        </div>
+        <div class="body">Rogo connects to your CRM and Outlook to flag dormant LPs, surface upcoming touchpoints, and prep one-pagers before every meeting — capturing what was discussed and what they care about.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Authorize Rogo into your CRM — Affinity, Dynamo, Salesforce, or an Excel tracker.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Each Monday, Rogo emails Gaurav a <b>weekly LP digest</b>: who's gone quiet, who flagged interest, upcoming meetings.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Day-of-meeting: a one-page brief with prior interactions, LP commitments by fund, and recent news.</div></div>
+          <div class="step"><div class="num">4</div><div class="txt">Post-meeting: forward your notes, Rogo logs them back to the CRM.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Scheduled digest</span>
+          <span class="input-chip">CRM</span>
+          <span class="input-chip">Outlook</span>
+          <span class="input-chip">Calendar</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Relationships stay warm without manual CRM hygiene from the team.</div>
+      </div>
+
+      <!-- UC IR-5 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/></svg></div>
+          <div>
+            <div class="uc-num">IR-05</div>
+            <h3>Quarterly LP letter drafting</h3>
+          </div>
+        </div>
+        <div class="body">Rogo drafts the LP letter — fund performance summary, top contributors and detractors, market commentary — pulling from valuation models, drag-and-dropped portfolio packets, and your prior quarter's letter to keep voice consistent.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Trigger: "Draft the Q1 letter for Fund XI" — or auto-trigger after quarter close.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Pulls valuation marks, top movers, exit activity, and Allan's tone from the last 8 letters.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Returns a Word doc in your template, ready for partner review.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16"/><path d="M4 12h16"/></svg>Chat prompt</span>
+          <span class="input-chip">Word template</span>
+          <span class="input-chip">Prior letters (voice)</span>
+          <span class="input-chip">Valuation model</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> First draft in 10 minutes; review and partner sign-off in hours, not days.</div>
+      </div>
+
+      <!-- UC IR-6 (bonus) -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3-3 4 4 5-5 6 6"/></svg></div>
+          <div>
+            <div class="uc-num">IR-06</div>
+            <h3>Fundraising readiness pack</h3>
+          </div>
+        </div>
+        <div class="body">When Fund XII goes live, generate a fundraising-ready data pack — TVPI/DPI/IRR by vintage, attribution, realized vs. unrealized, peer benchmarks against Preqin — in one prompt.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Skill: <b>"Generate Nautic fundraising data pack"</b>.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Pulls fund-by-fund track record + Preqin/CapIQ benchmarks.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Outputs branded PDF + underlying Excel for placement-agent diligence.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Skill prompt</span>
+          <span class="input-chip">SharePoint</span>
+          <span class="input-chip">Preqin</span>
+          <span class="input-chip">PDF + Excel</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Track-record pack regenerates as marks update — never stale.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FINANCE ================= -->
+  <section class="panel" id="finance">
+    <div class="sec-head">
+      <div>
+        <div class="type-tiny-strong">Tab 02 · Finance, Accounting &amp; Operations</div>
+        <h2 class="type-title-2">For John's team</h2>
+        <p class="type-body" style="max-width:72ch;margin-top:6px">"Everything we do is pretty manual right now — usually done in Excel." Rogo automates the low-end reconciliations and journal work so accountants can spend their time on waterfalls, LPAs, and the higher-end work.</p>
+      </div>
+      <span class="badge badge-brand">5 use cases</span>
+    </div>
+
+    <div class="grid grid-2">
+
+      <!-- F-1 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 12h16"/><path d="M12 4v16"/></svg></div>
+          <div>
+            <div class="uc-num">FIN-01</div>
+            <h3>Bank reconciliations &amp; journal entries</h3>
+          </div>
+        </div>
+        <div class="body">Drop in the bank statement and a trial balance export from your fund accounting system. Rogo reconciles, flags variances, suggests journal entries, and exports an import-ready file. Your accountant reviews exceptions, not every line.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Drag the bank statement (PDF/CSV) and the trial balance export from your fund accounting system into Rogo.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo matches transactions, flags un-matched items, drafts JEs.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Exports an import-ready file in your accounting system's format plus a variance summary.</div></div>
+          <div class="step"><div class="num">4</div><div class="txt">Accountant reviews and posts. Skill remembers your COA mapping next time.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>Drag &amp; drop</span>
+          <span class="input-chip">Trial balance export</span>
+          <span class="input-chip">Bank PDF/CSV</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Frees the team to focus on waterfalls and complex GL work. <span class="save">~70% reduction in routine recs</span></div>
+      </div>
+
+      <!-- F-2 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></div>
+          <div>
+            <div class="uc-num">FIN-02</div>
+            <h3>Capital call &amp; distribution notices</h3>
+          </div>
+        </div>
+        <div class="body">Generate per-LP capital call and distribution notices from one trigger. Rogo pulls commitment %, calculates LP-level math, and produces personalized PDFs ready to send via your distribution platform.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Initiate from Excel or chat: "Generate Q2 capital call for Fund XI, 8% of commitments."</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo reads LP-by-LP commitment data from your supplied workbooks, calculates pro-rata, and applies side-letter overrides.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Produces personalized notices in your template, plus an internal control sheet for John to review.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>Excel plugin</span>
+          <span class="input-chip">Commitment workbook</span>
+          <span class="input-chip">Side letters</span>
+          <span class="input-chip">Branded PDF</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> One review cycle replaces 200 individual notices. <span class="save">95% throughput</span></div>
+      </div>
+
+      <!-- F-3 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z"/></svg></div>
+          <div>
+            <div class="uc-num">FIN-03</div>
+            <h3>Valuation packet drafting</h3>
+          </div>
+        </div>
+        <div class="body">Quarterly valuation cycle: drag in portco financials, Rogo runs the comp set refresh in CapIQ/PitchBook and drafts the valuation memo with backing schedules — Allan's team reviews methodology, not data entry.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Trigger at quarter-end. Rogo refreshes comp sets and pulls latest portco financials.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Drafts each company's val memo: methodology, comps, sensitivities — in your template.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Flags marks that moved &gt;5% with rationale and supporting evidence.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Skill</span>
+          <span class="input-chip">CapIQ</span>
+          <span class="input-chip">PitchBook</span>
+          <span class="input-chip">Portco financials</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Valuation team focuses on judgment, not data refresh.</div>
+      </div>
+
+      <!-- F-4 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v6H3z"/><path d="M3 14h18v6H3z"/></svg></div>
+          <div>
+            <div class="uc-num">FIN-04</div>
+            <h3>Management company expense tracking</h3>
+          </div>
+        </div>
+        <div class="body">Rogo monitors mgmt-co expenses against budget by category, flags anomalies, and drafts the partner expense memo automatically. Routes to the right approver based on amount and vendor type.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Connects to your AP system or reads exports from the mgmt-co GL.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Daily run flags expenses outside policy (large vendor, T&amp;E without receipt, etc.).</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Generates monthly expense memo for partners with anomaly callouts.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Scheduled</span>
+          <span class="input-chip">AP / GL exports</span>
+          <span class="input-chip">Email digest</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Catches anomalies in days, not at year-end audit.</div>
+      </div>
+
+      <!-- F-5 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div>
+            <div class="uc-num">FIN-05</div>
+            <h3>Audit prep &amp; PBC list automation</h3>
+          </div>
+        </div>
+        <div class="body">When the PBC list arrives, Rogo maps each request to the source documents in your file system, packages them with a cover memo, and uploads to the auditor's portal. Outstanding items flagged daily.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Forward the auditor's PBC list to Rogo.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo searches SharePoint and any drag-and-dropped folders for matching documents and drafts a PBC tracker.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Daily digest to John: items still open, items ready for review, items overdue.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Forward email</span>
+          <span class="input-chip">SharePoint</span>
+          <span class="input-chip">Daily digest</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Audit cycle compressed; team avoids late-night fire drills.</div>
+      </div>
+
+      <!-- F-6 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4z"/><path d="M8 14h8v6H8z"/></svg></div>
+          <div>
+            <div class="uc-num">FIN-06</div>
+            <h3>Waterfall validation &amp; modeling</h3>
+          </div>
+        </div>
+        <div class="body">Higher-end work John mentioned wanting his team to focus on. Rogo loads the LPA, applies the actual fund cashflows, and produces a step-by-step waterfall — every clawback trigger and tier checked. Senior accountant reviews logic, not arithmetic.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Drop the LPA + cashflow file into Rogo.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo extracts the waterfall mechanics and applies actuals.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Returns a tiered Excel with each step cited back to the LPA section.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Drag &amp; drop</span>
+          <span class="input-chip">LPA (PDF)</span>
+          <span class="input-chip">Cashflow file</span>
+          <span class="input-chip">Excel output</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Spend time on judgment calls, not Excel arithmetic.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TAX ================= -->
+  <section class="panel" id="tax">
+    <div class="sec-head">
+      <div>
+        <div class="type-tiny-strong">Tab 03 · Tax &amp; Compliance</div>
+        <h2 class="type-title-2">Bring 1042s &amp; tax prep back in-house</h2>
+        <p class="type-body" style="max-width:72ch;margin-top:6px">John flagged ~$100K/year going to outside tax consultants for routine forms. Rogo can populate the templates from source data; your tax director reviews and signs off in hours instead of writing them from scratch.</p>
+      </div>
+      <span class="badge badge-brand">4 use cases</span>
+    </div>
+
+    <div class="grid grid-2">
+
+      <!-- T-1 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+          <div>
+            <div class="uc-num">TAX-01</div>
+            <h3>Form 1042 / 1042-S population</h3>
+          </div>
+        </div>
+        <div class="body">Bring 1042 prep back in-house. Rogo pulls LP residency data, withholding calcs, and prior-year filings, then populates the form. Tax director reviews in a couple of hours instead of writing them from scratch.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Skill: <b>"Generate 1042-S filings, tax year [X]"</b>.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Pulls LP W-8s, distribution records, and prior-year data from Allvue + SharePoint.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Populates each form, attaches an audit trail showing exactly how each cell was calculated.</div></div>
+          <div class="step"><div class="num">4</div><div class="txt">Tax director reviews exceptions; ready files exported for IRS.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Skill</span>
+          <span class="input-chip">Allvue</span>
+          <span class="input-chip">W-8 / W-9 docs</span>
+          <span class="input-chip">SharePoint</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> $100K outsourcing line item → senior tax review hours. <span class="save">~$80K savings/yr</span></div>
+      </div>
+
+      <!-- T-2 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M12 3v18"/></svg></div>
+          <div>
+            <div class="uc-num">TAX-02</div>
+            <h3>K-1 distribution &amp; LP inquiry triage</h3>
+          </div>
+        </div>
+        <div class="body">When K-1s go out, LPs send 50+ questions. Rogo handles the easy ones automatically — "where's my UBTI line?", "why did this number change?" — citing the exact line item and reconciling against prior-year.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">LP emails a question about their K-1.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo cross-references the LP's K-1, prior year, and standard FAQ patterns.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Drafts the response with line-item citations; tax director sends with a one-click approval.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Forward email</span>
+          <span class="input-chip">K-1 PDFs</span>
+          <span class="input-chip">Outlook</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Easy questions auto-resolved; hard questions get human attention.</div>
+      </div>
+
+      <!-- T-3 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l9-9 4 4-9 9H3z"/><path d="M14 7l3-3 4 4-3 3z"/></svg></div>
+          <div>
+            <div class="uc-num">TAX-03</div>
+            <h3>State/local nexus &amp; composite returns</h3>
+          </div>
+        </div>
+        <div class="body">Portco operations across multiple states create composite filing complexity. Rogo tracks portco footprint, calculates apportionment, and drafts state composite returns — flagging where new nexus exposure has emerged this year.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Pulls portco state-level revenue from financial reporting + filings.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Maps to current state nexus thresholds; produces composite return drafts.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Highlights newly triggered states for advisor consultation.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Skill</span>
+          <span class="input-chip">Portco financials</span>
+          <span class="input-chip">State databases</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Composite filings drafted in hours, not days.</div>
+      </div>
+
+      <!-- T-4 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M5 4h14v16H5z"/></svg></div>
+          <div>
+            <div class="uc-num">TAX-04</div>
+            <h3>Tax compliance calendar &amp; deadline tracking</h3>
+          </div>
+        </div>
+        <div class="body">A live compliance calendar across all funds, mgmt-co, and portcos — every federal, state, and local deadline. Rogo emails the team a weekly digest of what's due, what's done, and what's at risk.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">One-time: load your fund/entity registry into Rogo.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo derives every required filing and due date.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Weekly digest + Outlook calendar entries; flags anything missing supporting docs.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Scheduled digest</span>
+          <span class="input-chip">Outlook</span>
+          <span class="input-chip">SharePoint</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Eliminates the "did anyone file the X return?" Friday afternoon panic.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= DEAL ================= -->
+  <section class="panel" id="deal">
+    <div class="sec-head">
+      <div>
+        <div class="type-tiny-strong">Tab 04 · Deal Team — Empower, don't replace</div>
+        <h2 class="type-title-2">Menial work, automated. Critical thought, preserved.</h2>
+        <p class="type-body" style="max-width:74ch;margin-top:6px">Allan's principle is non-negotiable: associates need to develop pattern recognition. Rogo is set up to <em>surface</em> data and handle formatting — not to make investment decisions or remove the analyst's judgment loop.</p>
+      </div>
+      <span class="badge badge-brand">5 use cases</span>
+    </div>
+
+    <div class="grid grid-2">
+
+      <!-- D-1 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18"/><path d="M3 12h18"/><path d="M3 17h18"/></svg></div>
+          <div>
+            <div class="uc-num">DEAL-01</div>
+            <h3>VDR &amp; CIM ingestion</h3>
+          </div>
+        </div>
+        <div class="body">A 600-document data room is a menial task. Rogo reads the entire VDR, builds a structured summary, populates Nautic's deal-screen template, and surfaces the 10 questions the associate should bring to IC — but doesn't answer them.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Point Rogo at the VDR (Datasite / Intralinks / SharePoint).</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo categorizes documents, surfaces financials, contracts, and management bios.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Populates Nautic's deal-screen template; flags missing items and inconsistencies.</div></div>
+          <div class="step"><div class="num">4</div><div class="txt"><b>Associate</b> writes the investment thesis. Rogo's role ends at the data layer.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">VDR connector</span>
+          <span class="input-chip">SharePoint</span>
+          <span class="input-chip">Nautic deal-screen</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Days of file-sifting compressed; associate focus shifts to the <em>why</em>.</div>
+      </div>
+
+      <!-- D-2 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg></div>
+          <div>
+            <div class="uc-num">DEAL-02</div>
+            <h3>Public &amp; private comp set refresh</h3>
+          </div>
+        </div>
+        <div class="body">"Get me the 12 closest comps, EV/EBITDA, EV/Revenue, organic growth, and recent transactions, in our format." Rogo pulls from CapIQ, PitchBook, and PitchBook M&amp;A — formatted exactly like Nautic's existing comp templates.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Chat: "Build comp set for [target] using these 12 comps."</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo pulls financials, multiples, transaction comps from CapIQ + PitchBook.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Returns Excel in Nautic's exact format with backing footnotes.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Chat</span>
+          <span class="input-chip">CapIQ</span>
+          <span class="input-chip">PitchBook</span>
+          <span class="input-chip">Excel template</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Comp work in 5 minutes. Associate spends time on <em>which comps belong</em>, not data entry.</div>
+      </div>
+
+      <!-- D-3 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M5 9h14"/></svg></div>
+          <div>
+            <div class="uc-num">DEAL-03</div>
+            <h3>IC memo — Rogo populates, the team reviews</h3>
+          </div>
+        </div>
+        <div class="body">Rogo populates the Nautic IC template — situation, financial summary, market overview, management bios — using the data it gathered from the VDR and CIM. The associate's time goes to reviewing the work and pressure-testing the <em>why</em>, not data entry.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">After VDR ingestion + comps, run the <b>"Nautic IC draft"</b> Skill.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Returns a Word/PPTX matching Nautic's IC format with every data-driven section populated and cited.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Associate reviews populated sections, then writes the thesis, risks, and recommendation.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Skill</span>
+          <span class="input-chip">PPTX / Word template</span>
+          <span class="input-chip">Cited footnotes</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Associate spends time reviewing and on the <em>why</em>, not on populating data.</div>
+      </div>
+
+      <!-- D-4 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+          <div>
+            <div class="uc-num">DEAL-04</div>
+            <h3>Sourcing &amp; sector mapping</h3>
+          </div>
+        </div>
+        <div class="body">Build a sector map of every private company matching Nautic's investment criteria — sponsor-backed, revenue $50–250M, growth &gt;10%, healthcare services. Updated as new data lands.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Define criteria in plain English.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo screens PitchBook + CapIQ + Crunchbase + filings, dedupes against your CRM.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Returns a ranked target list with one-page profiles per company.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Chat</span>
+          <span class="input-chip">PitchBook</span>
+          <span class="input-chip">Crunchbase</span>
+          <span class="input-chip">CRM dedupe</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Origination team gets a fresh, dedupe'd target list every Monday.</div>
+      </div>
+
+      <!-- D-5 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 9l3 3-3 3"/><path d="M14 15h3"/></svg></div>
+          <div>
+            <div class="uc-num">DEAL-05</div>
+            <h3>Portfolio company monitoring</h3>
+          </div>
+        </div>
+        <div class="body">Each portco sends monthly financial packets in different formats. Rogo normalizes them into Nautic's portfolio dashboard — covenant compliance, KPI vs. plan, mgmt commentary — and flags issues to the deal team before the monthly call.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Connect a SharePoint folder for each portco's monthly packets.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo extracts standardized metrics, populates the Nautic monitoring template.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Sends pre-meeting briefs with variances vs. plan and questions to ask mgmt.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">SharePoint</span>
+          <span class="input-chip">Monthly packets</span>
+          <span class="input-chip">Nautic dashboard</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Deal teams walk into portco calls already informed.</div>
+      </div>
+
+      <!-- D-6 -->
+      <div class="uc">
+        <div class="uc-top">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M12 3l4 4-4 4"/><path d="M12 21l-4-4 4-4"/></svg></div>
+          <div>
+            <div class="uc-num">DEAL-06</div>
+            <h3>Exit prep &amp; lender / buyer Q&amp;A</h3>
+          </div>
+        </div>
+        <div class="body">When a portco enters a sell-side, the buyer Q&amp;A volume explodes. Rogo manages the diligence tracker, drafts answers from the data room, and flags responses that need partner sign-off.</div>
+        <div class="uc-divider"></div>
+        <div class="steplist">
+          <div class="step"><div class="num">1</div><div class="txt">Buyer questions arrive via email or shared tracker.</div></div>
+          <div class="step"><div class="num">2</div><div class="txt">Rogo drafts answers from the VDR, citing every supporting document.</div></div>
+          <div class="step"><div class="num">3</div><div class="txt">Routes sensitive answers to partners; routine ones go to associate review.</div></div>
+        </div>
+        <div class="inputs">
+          <span class="input-chip brand">Forward email</span>
+          <span class="input-chip">Datasite</span>
+          <span class="input-chip">Approval routing</span>
+        </div>
+        <div class="outcome"><span class="arrow">▸</span> Process velocity preserved; team capacity protected during sell-side.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PE INDUSTRY ================= -->
+  <section class="panel" id="pe">
+    <div class="sec-head">
+      <div>
+        <div class="type-tiny-strong">Tab 05 · Where PE peers are using Rogo</div>
+        <h2 class="type-title-2">PE industry use-case map</h2>
+        <p class="type-body" style="max-width:74ch;margin-top:6px">A snapshot of how PE firms — including names like the GIC-class peers Gaurav mentioned — are deploying Rogo across the deal lifecycle. Mix and match the ones that fit Nautic.</p>
+      </div>
+      <span class="badge badge-brand">Cross-team</span>
+    </div>
+
+    <div class="seriesd" style="margin-bottom:20px">
+      <div class="tag">$</div>
+      <div>
+        <div class="row" style="margin-bottom:4px"><span class="badge badge-brand">Announced April 29</span><span class="type-tiny-strong">Series D</span></div>
+        <div class="type-title-4">Why this matters for Nautic</div>
+        <p class="type-body" style="margin:6px 0 0">Fresh capital lets us absorb model-cost volatility and offer flat per-seat pricing this quarter — no surprise token bills like the ones Allan flagged on Claude Enterprise. Rogo takes the inference-cost risk so the IR, finance and deal teams don't have to.</p>
+      </div>
+    </div>
+
+    <div class="pemap">
+      <div class="col">
+        <div class="sub">Sourcing &amp; Origination</div>
+        <h4>Build the funnel</h4>
+        <div class="item"><b>Thematic sector maps</b>Continuous PitchBook + CapIQ + filings screen against fund criteria.</div>
+        <div class="item"><b>Conference prep packets</b>One-pagers on every meeting at SuperReturn / iConnections, auto-generated.</div>
+        <div class="item"><b>Banker outreach tracking</b>Auto-log emails into CRM with deal stage tagging.</div>
+        <div class="item"><b>Newsflow monitor</b>Daily digest of sector news, financings, and exits across watchlist.</div>
+      </div>
+
+      <div class="col">
+        <div class="sub">Diligence &amp; Execution</div>
+        <h4>Where Rogo started</h4>
+        <div class="item"><b>VDR ingestion</b>Read the data room, structure findings, populate IC templates.</div>
+        <div class="item"><b>Customer call synthesis</b>Pull insights from expert call transcripts (Tegus, GLG).</div>
+        <div class="item"><b>Operating model</b>Build a base-case model from the CIM + 3 yrs financials.</div>
+        <div class="item"><b>Industry primer</b>20-page market deep dive with citations, in 30 min.</div>
+      </div>
+
+      <div class="col">
+        <div class="sub">Portfolio Monitoring</div>
+        <h4>Stay ahead of the portcos</h4>
+        <div class="item"><b>Monthly packet normalization</b>Different portco formats → one Nautic standard.</div>
+        <div class="item"><b>Covenant tracking</b>Auto-flag covenant headroom from latest financials.</div>
+        <div class="item"><b>Value-creation tracking</b>KPIs vs. 100-day plan, board-deck ready.</div>
+        <div class="item"><b>Bolt-on screening</b>Identify acquisition targets sized for each portco.</div>
+      </div>
+
+      <div class="col">
+        <div class="sub">LP &amp; Back-Office</div>
+        <h4>Where Rogo is growing fastest</h4>
+        <div class="item"><b>LP DDQ population</b>From single-fund DDQs to multi-fund GP profiles.</div>
+        <div class="item"><b>Quarterly letter drafting</b>In partner voice, with valuation evidence.</div>
+        <div class="item"><b>Capital call mechanics</b>Per-LP notices with side-letter overrides.</div>
+        <div class="item"><b>Tax form prep</b>1042s, K-1 inquiries, state composite returns.</div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="spacer"></div>
+
+    <div class="card-dark" style="text-align:center;padding:32px 24px">
+      <div class="badge badge-brand" style="background:rgba(207,233,224,.15);color:#cfe9e0">What's next</div>
+      <h3 class="type-title-2" style="color:#fff;margin:14px 0 10px;font-family:var(--font-display)">Rogo comes on-site to train the team on discrete workflows to get started.</h3>
+      <p class="type-small" style="color:#dfe4ee;max-width:60ch;margin:0 auto">We come down to Providence, sit with each team — IR, finance, tax, deal — and codify two or three of your real workflows as Skills so Rogo starts paying back from day one.</p>
+    </div>
+
+  </section>
+
+
+  <!-- ================= SECURITY ================= -->
+  <section class="panel" id="security">
+    <div class="sec-head">
+      <div>
+        <div class="type-tiny-strong">Tab 06 · Security &amp; Compliance</div>
+        <h2 class="type-title-2">Built for the data Nautic actually handles.</h2>
+        <p class="type-body" style="max-width:74ch;margin-top:6px">Rogo was built for regulated financial services from day one — not retrofitted from a consumer product. Our security posture meets the standards of GIC, Blackstone, J.P. Morgan, and the institutional investors that fund Nautic.</p>
+      </div>
+      <span class="badge badge-brand">SOC 2 · ISO 27001 · Zero retention</span>
+    </div>
+
+    <!-- Why this matters band -->
+    <div class="card-dark" style="padding:22px 24px">
+      <div style="display:flex;gap:16px;align-items:flex-start">
+        <div style="flex-shrink:0;width:42px;height:42px;border-radius:10px;background:rgba(207,233,224,.15);color:#cfe9e0;display:flex;align-items:center;justify-content:center">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div>
+          <div class="badge badge-brand" style="background:rgba(207,233,224,.15);color:#cfe9e0">Why this matters for Nautic</div>
+          <h3 class="type-title-4" style="color:#fff;margin:10px 0 8px;font-family:var(--font-display)">LP commitments, portco financials, and live deal materials cannot leak.</h3>
+          <p class="type-small" style="color:#dfe4ee;max-width:80ch;margin:0">Gaurav raised the right concern on the call: every time a team logs into a consumer AI tool, you're trusting them with confidential information. Rogo solves this with zero-data-retention agreements (contractual <em>and</em> technical) with all foundational model providers, full inheritance of your existing SharePoint and CRM permissions, and complete tenant isolation. Nautic's data never trains a model and is never shared with another customer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="spacer"></div>
+
+    <!-- Compliance certs grid -->
+    <div class="grid grid-3">
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div>
+            <div class="type-title-5">SOC 2 Type II Certified</div>
+          </div>
+        </div>
+        <p class="type-small" style="margin:0">Independently audited controls for security, availability, and confidentiality. Continuous monitoring — not a point-in-time snapshot.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg></div>
+          <div>
+            <div class="type-title-5">SOC 2 Type I Certified</div>
+          </div>
+        </div>
+        <p class="type-small" style="margin:0">Design-level controls verified by independent auditors. Foundational assurance that security architecture is properly designed.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></div>
+          <div>
+            <div class="type-title-5">ISO 27001 Controls</div>
+          </div>
+        </div>
+        <p class="type-small" style="margin:0">Information security management aligned to international standards. Systematic approach to managing sensitive LP, fund, and portco data.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+          <div>
+            <div class="type-title-5">Data Encryption</div>
+          </div>
+        </div>
+        <p class="type-small" style="margin:0">AES-256 at rest. TLS 1.3 in transit. LP commitments, portco financials, deal documents, and tax records encrypted at every layer.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2"/></svg></div>
+          <div>
+            <div class="type-title-5">Access Control &amp; Permission Inheritance</div>
+          </div>
+        </div>
+        <p class="type-small" style="margin:0">Role-based access, single sign-on, and granular permissions. Rogo inherits the permissions you've already set in SharePoint, your CRM, and email — sensitive comp data stays with HR, deal data stays with the deal team.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></div>
+          <div>
+            <div class="type-title-5">Full Audit Trail</div>
+          </div>
+        </div>
+        <p class="type-small" style="margin:0">Every query, file accessed, and agent action logged with timestamps and user attribution. Complete traceability for compliance reviews — and for Gaurav's COO oversight.</p>
+      </div>
+    </div>
+
+    <!-- Data Privacy -->
+    <div class="sec-head">
+      <div>
+        <div class="type-tiny-strong">Data privacy</div>
+        <h2 class="type-title-3">Your data does not leave your perimeter.</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card-flat" style="text-align:center">
+        <div style="margin-bottom:10px;display:flex;justify-content:center">
+          <div style="width:38px;height:38px;border-radius:10px;background:var(--brand-secondary-solid);color:var(--brand-primary);display:flex;align-items:center;justify-content:center">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+          </div>
+        </div>
+        <div class="type-title-5" style="margin-bottom:6px">No Model Training</div>
+        <p class="type-small" style="margin:0">Nautic's data is never used to train AI models. Rogo's enterprise agreements with all LLM providers explicitly prohibit training on customer data. Information is always in transit, processed, and purged.</p>
+      </div>
+
+      <div class="card-flat" style="text-align:center">
+        <div style="margin-bottom:10px;display:flex;justify-content:center">
+          <div style="width:38px;height:38px;border-radius:10px;background:var(--brand-secondary-solid);color:var(--brand-primary);display:flex;align-items:center;justify-content:center">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+        </div>
+        <div class="type-title-5" style="margin-bottom:6px">Private Inputs &amp; Outputs</div>
+        <p class="type-small" style="margin:0">Every query and response is private to Nautic. Isolated, encrypted, and never logged by upstream providers. Zero data retention — contractual <em>and</em> technical.</p>
+      </div>
+
+      <div class="card-flat" style="text-align:center">
+        <div style="margin-bottom:10px;display:flex;justify-content:center">
+          <div style="width:38px;height:38px;border-radius:10px;background:var(--brand-secondary-solid);color:var(--brand-primary);display:flex;align-items:center;justify-content:center">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4z"/><path d="M13 13h7v7h-7z"/></svg>
+          </div>
+        </div>
+        <div class="type-title-5" style="margin-bottom:6px">No Cross-Customer Sharing</div>
+        <p class="type-small" style="margin:0">Complete tenant isolation. Nautic has its own segmented partition in the cloud. No shared models, no shared context, no data leakage between customers — including peer PE firms.</p>
+      </div>
+    </div>
+
+    <!-- Architecture + Engineers -->
+    <div class="spacer"></div>
+    <div class="spacer"></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg></div>
+          <div class="type-title-5">Security Architecture</div>
+        </div>
+        <p class="type-small" style="margin:0">Cloud-native AWS infrastructure with dedicated VPC isolation. All data processing in SOC 2-certified environments. Zero-trust networking with mTLS between services. Regular third-party penetration testing. Rogo also acts as the intermediary risk layer — we test every customer-system connector for weeks under our own service account before exposing it to your team.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <div class="uc-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><circle cx="17" cy="7" r="3"/></svg></div>
+          <div class="type-title-5">Built by Financial Services Engineers</div>
+        </div>
+        <p class="type-small" style="margin:0">Rogo's team of ~100 comes from Goldman Sachs, Morgan Stanley, J.P. Morgan, Credit Suisse, and Google DeepMind. The platform was designed by people who understand regulated financial workflows — including the LP, portco, and tax data Nautic handles every day. Series D announced today, led by Sequoia.</p>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="spacer"></div>
+
+    <!-- Bottom band -->
+    <div class="card-dark" style="padding:22px 24px">
+      <div style="display:flex;gap:16px;align-items:flex-start">
+        <div style="flex-shrink:0;width:42px;height:42px;border-radius:10px;background:rgba(207,233,224,.15);color:#cfe9e0;display:flex;align-items:center;justify-content:center">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></svg>
+        </div>
+        <div>
+          <div class="badge badge-brand" style="background:rgba(207,233,224,.15);color:#cfe9e0">Purpose-built for private markets</div>
+          <h3 class="type-title-4" style="color:#fff;margin:10px 0 8px;font-family:var(--font-display)">Trusted by PE firms from sub-billion to mega-fund.</h3>
+          <p class="type-small" style="color:#dfe4ee;max-width:80ch;margin:0">Specifically designed for firms like Nautic — institutional-grade tooling without the overhead of building a custom AI stack. Our PE customer base spans GIC-class peers Gaurav referenced, sub-billion mid-market firms, and mega-cap sponsors. The same platform Gaurav and John use for IR and accounting is the platform their portcos can lean on for diligence and reporting.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="footer">
+    <div>Prepared by Ben — Rogo · For internal Nautic Partners use only</div>
+    <div>Series D announced April 29, 2026</div>
+  </div>
+
+</div>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.panel');
+tabs.forEach(t=>{
+  t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    t.classList.add('active');
+    const id = t.getAttribute('data-tab');
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
